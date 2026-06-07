@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="160" height="100">
+  <rect width="160" height="100" rx="8" fill="#1a1a1a"/>
+  <text x="80" y="40" font-family="Arial" font-size="16" font-weight="bold" fill="#4285f4" text-anchor="middle">Google</text>
+  <text x="80" y="62" font-family="Arial" font-size="16" font-weight="bold" fill="#34a853" text-anchor="middle">Cloud</text>
+  <text x="80" y="82" font-family="Arial" font-size="10" fill="#aaaaaa" text-anchor="middle">Google Cloud Platform</text>
+</svg>

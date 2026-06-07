@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="250">
+  <rect width="400" height="250" fill="#1a1a2e"/>
+  <rect x="40" y="60" width="140" height="90" rx="4" fill="#16213e"/>
+  <rect x="50" y="70" width="120" height="70" rx="2" fill="#00bcd4" opacity="0.3"/>
+  <rect x="220" y="60" width="140" height="90" rx="4" fill="#16213e"/>
+  <rect x="230" y="70" width="120" height="70" rx="2" fill="#00bcd4" opacity="0.3"/>
+  <rect x="30" y="155" width="340" height="10" rx="2" fill="#444"/>
+  <text x="200" y="200" font-family="Arial" font-size="16" fill="#00bcd4" text-anchor="middle">Nosso Escritório</text>
+</svg>

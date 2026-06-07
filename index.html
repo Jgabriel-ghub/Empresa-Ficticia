@@ -1,0 +1,645 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <link rel="stylesheet" href="https://www.w3schools.com/w3css/4/w3.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+    <title>TechFácil - Soluções em Tecnologia</title>
+
+    <style>
+        /* Fonte para todos os elementos */
+        body, h1, h2, h3, h4, h5, h6 {
+            font-family: "Montserrat", sans-serif;
+        }
+
+        /* Largura e cor da sidebar */
+        .w3-sidebar {
+            width: 120px;
+            background: #222;
+        }
+
+        /* Margem para o conteúdo não ficar embaixo da sidebar */
+        #main {
+            margin-left: 120px;
+        }
+
+        /* Margem nas imagens */
+        .w3-row-padding img {
+            margin-bottom: 12px;
+        }
+
+        /* Responsivo: zera margem em telas pequenas */
+        @media only screen and (max-width: 600px) {
+            #main {
+                margin-left: 0;
+            }
+        }
+
+        /* ===== SLIDESHOW ===== */
+        .slideshow-container {
+            position: relative;
+            max-width: 900px;
+            margin: 0 auto;
+            overflow: hidden;
+            border-radius: 8px;
+        }
+
+        .slide {
+            display: none;
+            animation: fadeSlide 0.7s ease-in-out;
+        }
+
+        .slide.active {
+            display: block;
+        }
+
+        @keyframes fadeSlide {
+            from { opacity: 0; transform: translateX(30px); }
+            to   { opacity: 1; transform: translateX(0); }
+        }
+
+        .slide-inner {
+            display: flex;
+            align-items: center;
+            gap: 32px;
+            background: #1a1a1a;
+            border: 1px solid #333;
+            border-radius: 8px;
+            padding: 32px;
+        }
+
+        .slide-icon {
+            font-size: 4rem;
+            color: #00bcd4;
+            min-width: 80px;
+            text-align: center;
+        }
+
+        .slide-text h3 {
+            color: #00bcd4;
+            font-size: 1.4rem;
+            margin-bottom: 10px;
+        }
+
+        .slide-text p {
+            color: #ccc;
+            line-height: 1.7;
+            font-size: 0.95rem;
+        }
+
+        .slide-text .price-tag {
+            display: inline-block;
+            margin-top: 12px;
+            background: #00bcd4;
+            color: #111;
+            font-weight: 700;
+            padding: 4px 14px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+        }
+
+        /* Botões do slideshow */
+        .slide-controls {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 16px;
+            margin-top: 20px;
+        }
+
+        .slide-btn {
+            background: #222;
+            border: 1px solid #00bcd4;
+            color: #00bcd4;
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: background 0.2s, color 0.2s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .slide-btn:hover {
+            background: #00bcd4;
+            color: #111;
+        }
+
+        .slide-dots {
+            display: flex;
+            gap: 8px;
+        }
+
+        .dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: #444;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .dot.active {
+            background: #00bcd4;
+        }
+
+        .auto-toggle {
+            margin-left: 8px;
+            background: transparent;
+            border: 1px solid #555;
+            color: #aaa;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .auto-toggle:hover, .auto-toggle.on {
+            border-color: #00bcd4;
+            color: #00bcd4;
+        }
+    </style>
+</head>
+
+<body class="w3-black">
+
+    <!-- ========== SIDEBAR ========== -->
+    <nav class="w3-sidebar w3-bar-block w3-center w3-hide-small">
+
+        <!-- HOME -->
+        <a href="#home" class="w3-bar-item w3-button w3-padding-large w3-hover-black w3-hover-text-cyan w3-text-white">
+            <i class="fa fa-home w3-xxlarge"></i>
+            <p>HOME</p>
+        </a>
+
+        <!-- PARCEIROS -->
+        <a href="#parceiros" class="w3-bar-item w3-button w3-padding-large w3-hover-black w3-hover-text-cyan w3-text-white">
+            <i class="fa fa-handshake-o w3-xxlarge"></i>
+            <p>PARCEIROS</p>
+        </a>
+
+        <!-- FAQ -->
+        <a href="#faq" class="w3-bar-item w3-button w3-padding-large w3-hover-black w3-hover-text-cyan w3-text-white">
+            <i class="fa fa-question-circle w3-xxlarge"></i>
+            <p>FAQ</p>
+        </a>
+
+        <!-- SERVIÇOS / PRODUTOS -->
+        <a href="#servicos" class="w3-bar-item w3-button w3-padding-large w3-hover-black w3-hover-text-cyan w3-text-white">
+            <i class="fa fa-cogs w3-xxlarge"></i>
+            <p>SERVIÇOS</p>
+        </a>
+
+    </nav>
+
+    <!-- ========== NAVBAR MOBILE ========== -->
+    <div class="w3-top w3-hide-large w3-hide-medium">
+        <nav class="w3-bar w3-black w3-opacity w3-hover-opacity-off w3-center w3-small">
+            <a href="#home"      class="w3-bar-item w3-button" style="width:25%">HOME</a>
+            <a href="#parceiros" class="w3-bar-item w3-button" style="width:25%">PARCEIROS</a>
+            <a href="#faq"       class="w3-bar-item w3-button" style="width:25%">FAQ</a>
+            <a href="#servicos"  class="w3-bar-item w3-button" style="width:25%">SERVIÇOS</a>
+        </nav>
+    </div>
+
+    <!-- ========== CONTEÚDO PRINCIPAL ========== -->
+    <div class="w3-padding-large" id="main">
+
+        <!-- ========== HOME ========== -->
+        <header class="w3-container w3-padding-32 w3-center" id="home">
+
+            <!-- Logo / Nome da empresa -->
+            <h1 class="w3-text-cyan" style="font-size: 3rem;">TechFácil</h1>
+            <p class="w3-text-white w3-large">Soluções em Tecnologia para o seu negócio</p>
+            <hr style="width:200px" class="w3-opacity">
+
+            <!-- Imagem de destaque -->
+            <img src="imagens/logo.svg" alt="Logo TechFácil" class="w3-image" style="max-width:300px; margin: 20px auto; display:block;">
+
+        </header>
+
+        <!-- Historia, Missão e Valores -->
+        <div class="w3-content w3-padding-64">
+
+            <h2 class="w3-text-cyan">Sobre a Empresa</h2>
+            <hr style="width:200px" class="w3-opacity">
+
+            <p class="w3-text-white">
+                A <strong>TechFácil</strong> é uma empresa de tecnologia fundada em 2020, 
+                localizada em São Paulo - SP. Nosso objetivo é oferecer soluções digitais 
+                simples e eficientes para pequenas e médias empresas que querem crescer no 
+                mundo online.
+            </p>
+
+            <p class="w3-text-white">
+                Trabalhamos com desenvolvimento de sites, aplicativos e sistemas personalizados, 
+                sempre com foco na qualidade e no atendimento próximo ao cliente.
+            </p>
+
+            <!-- Cards de missão e valores -->
+            <div class="w3-row-padding w3-margin-top">
+
+                <div class="w3-third">
+                    <div class="w3-card w3-dark-grey w3-padding-16 w3-center">
+                        <i class="fa fa-bullseye w3-xxlarge w3-text-cyan"></i>
+                        <h3 class="w3-text-white">Missão</h3>
+                        <p class="w3-text-light-grey">Facilitar o acesso à tecnologia para empresas de todos os tamanhos.</p>
+                    </div>
+                </div>
+
+                <div class="w3-third">
+                    <div class="w3-card w3-dark-grey w3-padding-16 w3-center">
+                        <i class="fa fa-eye w3-xxlarge w3-text-cyan"></i>
+                        <h3 class="w3-text-white">Visão</h3>
+                        <p class="w3-text-light-grey">Ser a empresa de tecnologia mais confiável do Brasil até 2030.</p>
+                    </div>
+                </div>
+
+                <div class="w3-third">
+                    <div class="w3-card w3-dark-grey w3-padding-16 w3-center">
+                        <i class="fa fa-heart w3-xxlarge w3-text-cyan"></i>
+                        <h3 class="w3-text-white">Valores</h3>
+                        <p class="w3-text-light-grey">Honestidade, inovação e compromisso com o cliente.</p>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Imagens importantes da empresa -->
+            <h3 class="w3-text-cyan w3-margin-top">Nossa Equipe</h3>
+            <hr style="width:200px" class="w3-opacity">
+
+            <div class="w3-row-padding">
+                <div class="w3-half">
+                    <img src="imagens/equipe.svg" alt="Equipe TechFácil" class="w3-image" style="width:100%">
+                </div>
+                <div class="w3-half">
+                    <img src="imagens/escritorio.svg" alt="Escritório TechFácil" class="w3-image" style="width:100%">
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Rodapé da HOME -->
+        <footer class="w3-container w3-padding-32 w3-center w3-dark-grey">
+            <p class="w3-text-white">
+                <i class="fa fa-envelope w3-text-cyan"></i> contato@techfacil.com.br
+                &nbsp;&nbsp;
+                <i class="fa fa-phone w3-text-cyan"></i> (11) 9 8765-4321
+            </p>
+            <p>
+                <a href="#" class="w3-text-cyan"><i class="fa fa-facebook-square w3-xxlarge"></i></a>
+                &nbsp;
+                <a href="#" class="w3-text-cyan"><i class="fa fa-instagram w3-xxlarge"></i></a>
+                &nbsp;
+                <a href="#" class="w3-text-cyan"><i class="fa fa-linkedin-square w3-xxlarge"></i></a>
+                &nbsp;
+                <a href="#" class="w3-text-cyan"><i class="fa fa-whatsapp w3-xxlarge"></i></a>
+            </p>
+        </footer>
+
+        <!-- ========== PARCEIROS ========== -->
+        <section id="parceiros">
+
+            <div class="w3-container w3-padding-32 w3-center">
+                <h1 class="w3-text-cyan" style="font-size: 3rem;">TechFácil</h1>
+                <p class="w3-text-white w3-large">Soluções em Tecnologia para o seu negócio</p>
+                <hr style="width:200px" class="w3-opacity">
+            </div>
+
+            <div class="w3-content w3-padding-64">
+
+                <h2 class="w3-text-cyan">Nossos Parceiros</h2>
+                <hr style="width:200px" class="w3-opacity">
+
+                <p class="w3-text-white">
+                    Trabalhamos com empresas parceiras de confiança para oferecer as melhores 
+                    soluções tecnológicas do mercado. Conheça quem faz parte da nossa rede:
+                </p>
+
+                <!-- Logos dos parceiros -->
+                <div class="w3-row-padding w3-margin-top w3-center">
+
+                    <div class="w3-quarter w3-margin-bottom">
+                        <div class="w3-card w3-dark-grey w3-padding-32">
+                            <img src="imagens/parceiro1.svg" alt="AWS" class="w3-image" style="max-width:80px">
+                            <p class="w3-text-white">AWS</p>
+                        </div>
+                    </div>
+
+                    <div class="w3-quarter w3-margin-bottom">
+                        <div class="w3-card w3-dark-grey w3-padding-32">
+                            <img src="imagens/parceiro2.svg" alt="Google Cloud" class="w3-image" style="max-width:80px">
+                            <p class="w3-text-white">Google Cloud</p>
+                        </div>
+                    </div>
+
+                    <div class="w3-quarter w3-margin-bottom">
+                        <div class="w3-card w3-dark-grey w3-padding-32">
+                            <img src="imagens/parceiro3.svg" alt="Microsoft" class="w3-image" style="max-width:80px">
+                            <p class="w3-text-white">Microsoft</p>
+                        </div>
+                    </div>
+
+                    <div class="w3-quarter w3-margin-bottom">
+                        <div class="w3-card w3-dark-grey w3-padding-32">
+                            <img src="imagens/parceiro4.svg" alt="Oracle" class="w3-image" style="max-width:80px">
+                            <p class="w3-text-white">Oracle</p>
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- Rodapé da seção PARCEIROS -->
+            <footer class="w3-container w3-padding-32 w3-center w3-dark-grey">
+                <p class="w3-text-white">
+                    <i class="fa fa-envelope w3-text-cyan"></i> contato@techfacil.com.br
+                    &nbsp;&nbsp;
+                    <i class="fa fa-phone w3-text-cyan"></i> (11) 9 8765-4321
+                </p>
+                <p>
+                    <a href="#" class="w3-text-cyan"><i class="fa fa-facebook-square w3-xxlarge"></i></a>
+                    &nbsp;
+                    <a href="#" class="w3-text-cyan"><i class="fa fa-instagram w3-xxlarge"></i></a>
+                    &nbsp;
+                    <a href="#" class="w3-text-cyan"><i class="fa fa-linkedin-square w3-xxlarge"></i></a>
+                    &nbsp;
+                    <a href="#" class="w3-text-cyan"><i class="fa fa-whatsapp w3-xxlarge"></i></a>
+                </p>
+            </footer>
+
+        </section>
+
+        <!-- ========== FAQ ========== -->
+        <section id="faq">
+
+            <div class="w3-container w3-padding-32 w3-center">
+                <h1 class="w3-text-cyan" style="font-size: 3rem;">TechFácil</h1>
+                <p class="w3-text-white w3-large">Soluções em Tecnologia para o seu negócio</p>
+                <hr style="width:200px" class="w3-opacity">
+            </div>
+
+            <div class="w3-content w3-padding-64">
+
+                <h2 class="w3-text-cyan">Perguntas Frequentes</h2>
+                <hr style="width:200px" class="w3-opacity">
+
+                <p class="w3-text-white">
+                    Tem dúvidas? Veja as perguntas mais comuns dos nossos clientes:
+                </p>
+
+                <!-- Lista de perguntas e respostas -->
+                <ul class="w3-ul w3-white w3-hoverable w3-margin-top">
+
+                    <li class="w3-padding-16">
+                        <strong>1. Quais serviços a TechFácil oferece?</strong>
+                        <p class="w3-text-grey">Oferecemos desenvolvimento de sites, sistemas web, aplicativos mobile e consultoria em tecnologia.</p>
+                    </li>
+
+                    <li class="w3-padding-16">
+                        <strong>2. Quanto tempo leva para criar um site?</strong>
+                        <p class="w3-text-grey">Um site simples leva em média 2 a 4 semanas. Projetos maiores podem levar de 1 a 3 meses.</p>
+                    </li>
+
+                    <li class="w3-padding-16">
+                        <strong>3. Como funciona o suporte pós-entrega?</strong>
+                        <p class="w3-text-grey">Oferecemos 30 dias de suporte gratuito após a entrega do projeto. Depois disso, temos planos mensais de manutenção.</p>
+                    </li>
+
+                    <li class="w3-padding-16">
+                        <strong>4. Vocês fazem sites para qualquer tipo de empresa?</strong>
+                        <p class="w3-text-grey">Sim! Atendemos empresas de todos os segmentos e tamanhos, desde freelancers até grandes corporações.</p>
+                    </li>
+
+                    <li class="w3-padding-16">
+                        <strong>5. Como posso pedir um orçamento?</strong>
+                        <p class="w3-text-grey">É simples! Basta entrar em contato pelo e-mail contato@techfacil.com.br ou pelo WhatsApp (11) 9 8765-4321.</p>
+                    </li>
+
+                </ul>
+
+            </div>
+
+            <!-- Rodapé da seção FAQ -->
+            <footer class="w3-container w3-padding-32 w3-center w3-dark-grey">
+                <p class="w3-text-white">
+                    <i class="fa fa-envelope w3-text-cyan"></i> contato@techfacil.com.br
+                    &nbsp;&nbsp;
+                    <i class="fa fa-phone w3-text-cyan"></i> (11) 9 8765-4321
+                </p>
+                <p>
+                    <a href="#" class="w3-text-cyan"><i class="fa fa-facebook-square w3-xxlarge"></i></a>
+                    &nbsp;
+                    <a href="#" class="w3-text-cyan"><i class="fa fa-instagram w3-xxlarge"></i></a>
+                    &nbsp;
+                    <a href="#" class="w3-text-cyan"><i class="fa fa-linkedin-square w3-xxlarge"></i></a>
+                    &nbsp;
+                    <a href="#" class="w3-text-cyan"><i class="fa fa-whatsapp w3-xxlarge"></i></a>
+                </p>
+            </footer>
+
+        </section>
+
+        <!-- ========== SERVIÇOS / PRODUTOS ========== -->
+        <section id="servicos">
+
+            <!-- Cabeçalho -->
+            <div class="w3-container w3-padding-32 w3-center">
+                <h1 class="w3-text-cyan" style="font-size: 3rem;">TechFácil</h1>
+                <p class="w3-text-white w3-large">Soluções em Tecnologia para o seu negócio</p>
+                <hr style="width:200px" class="w3-opacity">
+            </div>
+
+            <div class="w3-content w3-padding-64">
+
+                <h2 class="w3-text-cyan">Serviços &amp; Produtos</h2>
+                <hr style="width:200px" class="w3-opacity">
+
+                <p class="w3-text-white">
+                    Conheça os serviços e produtos que a <strong>TechFácil</strong> oferece para 
+                    transformar o seu negócio no ambiente digital. Navegue pelo slideshow abaixo:
+                </p>
+
+                <!-- ===== SLIDESHOW ===== -->
+                <div class="slideshow-container w3-margin-top">
+
+                    <!-- Slide 1 -->
+                    <div class="slide active">
+                        <div class="slide-inner">
+                            <div class="slide-icon">
+                                <i class="fa fa-laptop"></i>
+                            </div>
+                            <div class="slide-text">
+                                <h3>Desenvolvimento de Sites</h3>
+                                <p>
+                                    Criamos sites modernos, responsivos e otimizados para SEO, 
+                                    desenvolvidos sob medida para a identidade visual do seu negócio. 
+                                    Do landing page ao portal completo, entregamos qualidade e performance.
+                                </p>
+                                <span class="price-tag">A partir de R$ 1.200</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Slide 2 -->
+                    <div class="slide">
+                        <div class="slide-inner">
+                            <div class="slide-icon">
+                                <i class="fa fa-mobile"></i>
+                            </div>
+                            <div class="slide-text">
+                                <h3>Aplicativos Mobile</h3>
+                                <p>
+                                    Desenvolvemos aplicativos para Android e iOS com foco em 
+                                    usabilidade e design intuitivo. Ideal para empresas que querem 
+                                    estar na palma da mão dos seus clientes.
+                                </p>
+                                <span class="price-tag">A partir de R$ 3.500</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Slide 3 -->
+                    <div class="slide">
+                        <div class="slide-inner">
+                            <div class="slide-icon">
+                                <i class="fa fa-database"></i>
+                            </div>
+                            <div class="slide-text">
+                                <h3>Sistemas Web Personalizados</h3>
+                                <p>
+                                    Sistemas de gestão, ERPs e CRMs desenvolvidos conforme a 
+                                    necessidade da sua empresa. Automatize processos e ganhe 
+                                    eficiência operacional com tecnologia sob demanda.
+                                </p>
+                                <span class="price-tag">A partir de R$ 5.000</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Slide 4 -->
+                    <div class="slide">
+                        <div class="slide-inner">
+                            <div class="slide-icon">
+                                <i class="fa fa-cloud"></i>
+                            </div>
+                            <div class="slide-text">
+                                <h3>Hospedagem &amp; Cloud</h3>
+                                <p>
+                                    Serviços de hospedagem gerenciada em nuvem com alta disponibilidade, 
+                                    backups automáticos e suporte técnico especializado. Sua aplicação 
+                                    sempre no ar, com segurança e velocidade.
+                                </p>
+                                <span class="price-tag">A partir de R$ 89/mês</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Slide 5 -->
+                    <div class="slide">
+                        <div class="slide-inner">
+                            <div class="slide-icon">
+                                <i class="fa fa-line-chart"></i>
+                            </div>
+                            <div class="slide-text">
+                                <h3>Consultoria em TI</h3>
+                                <p>
+                                    Assessoria estratégica para ajudar sua empresa a tomar as melhores 
+                                    decisões tecnológicas. Análise de infraestrutura, escolha de ferramentas 
+                                    e planejamento digital com foco em resultados.
+                                </p>
+                                <span class="price-tag">Consulte valores</span>
+                            </div>
+                        </div>
+                    </div>
+
+                </div><!-- fim slideshow-container -->
+
+                <!-- Controles do slideshow -->
+                <div class="slide-controls">
+                    <button class="slide-btn" id="prevBtn" onclick="changeSlide(-1)" title="Anterior">
+                        <i class="fa fa-chevron-left"></i>
+                    </button>
+                    <div class="slide-dots" id="dots"></div>
+                    <button class="slide-btn" id="nextBtn" onclick="changeSlide(1)" title="Próximo">
+                        <i class="fa fa-chevron-right"></i>
+                    </button>
+                    <button class="auto-toggle" id="autoBtn" onclick="toggleAuto()">▶ Auto</button>
+                </div>
+
+            </div>
+
+            <!-- Rodapé da seção SERVIÇOS -->
+            <footer class="w3-container w3-padding-32 w3-center w3-dark-grey">
+                <p class="w3-text-white">
+                    <i class="fa fa-envelope w3-text-cyan"></i> contato@techfacil.com.br
+                    &nbsp;&nbsp;
+                    <i class="fa fa-phone w3-text-cyan"></i> (11) 9 8765-4321
+                </p>
+                <p>
+                    <a href="#" class="w3-text-cyan"><i class="fa fa-facebook-square w3-xxlarge"></i></a>
+                    &nbsp;
+                    <a href="#" class="w3-text-cyan"><i class="fa fa-instagram w3-xxlarge"></i></a>
+                    &nbsp;
+                    <a href="#" class="w3-text-cyan"><i class="fa fa-linkedin-square w3-xxlarge"></i></a>
+                    &nbsp;
+                    <a href="#" class="w3-text-cyan"><i class="fa fa-whatsapp w3-xxlarge"></i></a>
+                </p>
+            </footer>
+
+        </section>
+
+    </div><!-- fim #main -->
+
+    <!-- ===== JAVASCRIPT DO SLIDESHOW ===== -->
+    <script>
+        let currentSlide = 0;
+        let autoPlay = false;
+        let autoInterval = null;
+
+        const slides = document.querySelectorAll('.slide');
+        const dotsContainer = document.getElementById('dots');
+
+        // Cria os dots dinamicamente
+        slides.forEach((_, i) => {
+            const dot = document.createElement('div');
+            dot.className = 'dot' + (i === 0 ? ' active' : '');
+            dot.onclick = () => goToSlide(i);
+            dotsContainer.appendChild(dot);
+        });
+
+        function goToSlide(n) {
+            slides[currentSlide].classList.remove('active');
+            dotsContainer.children[currentSlide].classList.remove('active');
+            currentSlide = (n + slides.length) % slides.length;
+            slides[currentSlide].classList.add('active');
+            dotsContainer.children[currentSlide].classList.add('active');
+        }
+
+        function changeSlide(dir) {
+            goToSlide(currentSlide + dir);
+        }
+
+        function toggleAuto() {
+            autoPlay = !autoPlay;
+            const btn = document.getElementById('autoBtn');
+            if (autoPlay) {
+                btn.classList.add('on');
+                btn.textContent = '⏸ Auto';
+                autoInterval = setInterval(() => changeSlide(1), 3000);
+            } else {
+                btn.classList.remove('on');
+                btn.textContent = '▶ Auto';
+                clearInterval(autoInterval);
+            }
+        }
+    </script>
+
+</html>
